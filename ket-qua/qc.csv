@@ -1,0 +1,61 @@
+lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+lo1,s01f29,p12,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,E6,nang,"Box nằm trong dải cây xanh/bụi cây; điểm là tán cây; cam06 chỉ thấy cây và cọc chống, không có người đi xe"
+lo1,s01f29,p21,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,OK,,"Xe con thật, điểm mặt sau + sườn khớp box; cam05/cam09 khớp"
+lo1,s01f59,p5,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,E6,nang,"Box trong dải cây ven đường, chỉ 27 điểm là lá cây; cam06 không có người đi xe"
+lo1,s01f59,p13,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,E6,nang,"Box trong dải cây, chỉ 12 điểm; cam06 chỉ thấy cây và bụi"
+lo1,s03f49,p31,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,E6,nang,Không có xe: điểm là mép bồn cây/hàng rào cây bụi ven đường; cam05/cam09 chỉ thấy bụi cây
+lo1,s03f49,p35,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,OK,,"Xe ở xa (39m) bị xe phía trước che gần hết, ít điểm (8) nhưng có mặt phẳng thân xe đúng vị trí; camera không xác nhận được"
+lo1,s03f49,p37,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P1,E6,nang,"Không có xe: box nằm trên bồn cây, chỉ 14 điểm ở ngọn bụi cây; xe bus phía sau nằm ngoài box"
+lo1,s05f39,p21,Car,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P3,E6,nang,"Box Car lơ lửng: đáy z=-0.03 trong khi mặt đất ~-1.74; điểm trong box là tán cây, không có xe ở mặt đất; cam06 chỉ thấy cây"
+lo1,s05f39,p23,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P3,E6,nang,"Điểm là mặt hàng rào cây bụi (dải phẳng dài); đáy box cao hơn đất ~1m; cam05/cam06 chỉ thấy bụi cây, không có người đi xe"
+lo1,s05f39,p40,Cyclist,47a90499516b967dd838e821dadf8454bf27f5a3c487297a8589b0e00b5cddec,P3,E6,nang,"Điểm thuộc bụi cây ven đường, đáy box cao hơn đất ~0.5m; cam05/cam09 không có người đi xe"
+lo2,s02f22,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,Box khớp xe trong cả 3 góc nhìn và cam01/cam06
+lo2,s02f22,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,E3,nhe,"Người đi xe máy sau xe p2 (bị che một phần); box dài 2.39m nhưng điểm chỉ phủ ~1.35m, dài hơn xe máy thực (~1.8m)"
+lo2,s03f33,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,E3,nhe,"Xe máy chở 2 người; box dài 2.39m, điểm chỉ phủ 1.64m (u -0.48..1.16), dư ~0.7m phía sau"
+lo2,s04f12,p12,Truck,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,E6,nang,Không có xe tải: điểm là mặt phẳng tường rào tôn xanh công trường (cam07/cam08)
+lo2,s05f28,p7,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,E6,nang,Không có người đi xe: điểm là tủ điện/cỏ ven đường (cam05/cam06)
+lo2,s05f28,p9,Bus,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,"Xe bus/xe khách, điểm phủ kín chiều dài box, yaw khớp mặt sau; rộng hơi dư nhưng chấp nhận"
+lo2,s05f28,p19,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,"Người đi xe máy, bị tủ điện che ở cam05, thấy ở cam06; cụm điểm dáng người ngồi xe"
+lo2,s05f28,p24,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,"Người đi xe máy ở xa (47m), cam09 thấy rõ; cam05 bị tủ điện che"
+lo2,s05f28,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,"Box khớp xe, điểm dạng L, cam05/cam09 khớp"
+lo2,s05f28,p33,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P3,OK,,"Box khớp xe phía trước, cam01/cam03 khớp"
+lo3,s01f33,p6,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,nang,Box nam trong hang rao cay xanh; cam05/cam06 khong thay nguoi di xe dap; diem trong box la la cay
+lo3,s03f45,p21,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,Khop xe sau xe den o cam01/cam03; day box sat mat duong; yaw dung huong lan
+lo3,s03f45,p22,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,nang,Box giua bui cay; cam05/cam06 chi co cay va den duong; khong co xe
+lo3,s03f45,p24,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E6,nang,Box tren bui cay ven duong; cam05 khong co xe; diem rai rac la cay
+lo3,s04f59,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E3,nhe,"rộng 1,69 m < 1,70 m; đáy cao hơn đất 0,14 m; 24 điểm trong box. Sai kích thước sát ngưỡng, P4 kiểm lại."
+lo3,s05f12,p1,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E2,chinh,"đáy -1,36 m, đất cục bộ -1,70 m, lệch +0,34 m; 1.345 điểm trong box."
+lo3,s05f12,p7,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"kích thước 4,56×1,82×1,54 m trong Bảng 4.3; đáy lệch đất -0,03 m; 67 điểm."
+lo3,s05f12,p32,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E3,nhe,"dài 3,71 m < 3,80 m; đáy lệch đất -0,12 m; 107 điểm. Sai kích thước nhẹ."
+lo3,s05f12,p33,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"kích thước 4,25×1,76×1,56 m trong Bảng 4.3; đáy lệch đất +0,22 m; 1.517 điểm."
+lo3,s05f24,p6,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,E3,chinh,"dài 3,23 m < 3,80 m, rộng 1,66 m < 1,70 m; 42 điểm; thiếu ước lượng đất cục bộ."
+lo3,s05f24,p30,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P4,OK,,"Cyclist 1,98×0,73×1,74 m; đáy lệch đất +0,06 m; 285 điểm. P4 đối chiếu vật trong camera."
+lo4,s02f06,p7,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,OK,,"Người với xe đạp ở vạch qua đường, cam05/cam06 khớp"
+lo4,s02f06,p14,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P3,OK,,"Người với xe đạp, cam01/cam03/cam07 khớp; đáy box sát đất"
+lo4,s02f27,p16,Cyclist,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,OK,,"Cyclist 2,02×0,72×1,73 m; đáy lệch đất -0,20 m; 115 điểm. P4 đối chiếu vật trong camera."
+lo4,s03f52,p22,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Car 3,28×1,48×1,20 m, cả ba cạnh dưới cận Bảng 4.3; đáy lệch đất -0,21 m."
+lo4,s03f52,p25,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E2,nang,"đáy -0,66 m so với đất -1,49 m, lệch +0,84 m; kích thước Car 3,27×1,52×1,41 m cũng sai."
+lo4,s03f52,p28,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Car 3,54×1,41×1,30 m dưới cận Bảng 4.3; đáy còn thấp hơn đất 0,38 m."
+lo4,s04f07,p20,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Car rộng 1,56 m < 1,70 m, cao 1,37 m < 1,40 m; đáy lệch đất +0,09 m."
+lo4,s04f27,p4,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,nang,"Car 3,05×1,61×1,26 m, dài thấp hơn cận 3,80 m tới 0,75 m; chỉ 6 điểm, cần xác nhận vật."
+lo4,s04f27,p8,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Car 3,79×1,47×1,26 m; rộng và cao dưới cận Bảng 4.3; đáy lệch đất +0,10 m."
+lo4,s05f09,p10,Car,6b63f7498ed8122f182132ed554af538b7c8a3f1dc99be6a6497a6565e58f0e1,P4,E3,chinh,"Car 3,32×1,51×1,33 m, cả ba cạnh dưới cận Bảng 4.3; đáy lệch đất +0,05 m."
+lo5,s01f18,p7,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,Không có người đi xe: điểm là thân cây/cọc chống cạnh xe bus; đáy box cao hơn đất ~1m
+lo5,s01f18,p26,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Box khớp xe con gần, cam01/cam03/cam06 khớp"
+lo5,s01f40,p29,Pedestrian,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,Không có người đi bộ: điểm là thân cây (cột điểm dạng trụ); người đi xe đạp ở cam07 nằm ngoài box
+lo5,s02f33,p1,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,"Không có xe: box nằm trong hàng cây, điểm là thân cây và mặt đất; cam06 thấy trống"
+lo5,s02f33,p29,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Box khớp xe phía trước, cam01/cam03 khớp"
+lo5,s05f19,p10,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,"Không có xe: box nằm sau bụi cây, chỉ 26 điểm là bụi cây/tủ điện; cam01/cam07 không thấy xe"
+lo5,s05f19,p17,Car,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,OK,,"Xe con thật sau bụi cây, điểm phủ kín box; cam01/cam06 khớp"
+lo5,s05f19,p30,Cyclist,2f078c946466f279fbb2a495ed8d2ae1e55df723ea544c1c4b3b7c1e44123b96,P1,E6,nang,Không có người đi xe: điểm là hàng cây bụi; cam05/cam09 chỉ thấy bụi cây
+lo6,s01f56,p1,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box trong hang rao cay; cam05 chi thay cay; khong co xe dap
+lo6,s01f56,p13,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box trong hang rao; day box lo lung ~0.9m tren mat dat; cam08/cam09 khong co xe dap
+lo6,s01f56,p28,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box dat tai vi tri xe ego (tam ~0;0); diem trong box la noc xe/gia cam bien; khong co xe that
+lo6,s01f56,p38,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box trong hang rao cay sau goc cay; cam07/cam08 khong co xe dap
+lo6,s01f56,p40,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E2,chinh,Xe that (cam01/cam06) nhung box bi nang len ~0.55m: day box -1.25 trong khi mat dat -1.82; noc xe -0.38 con box toi +0.16
+lo6,s02f34,p10,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box trung cot lan can trang (cam05); khong co nguoi di xe dap; diem thap chi cao ~0.5m
+lo6,s03f57,p15,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Chi 1 diem trong box; vung trong ven bui cay; cam06/cam01 khong co xe
+lo6,s03f57,p18,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box tren hang rao cay ven duong; cam01/cam03 khong co xe tai vi tri box
+lo6,s04f47,p12,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box cat ngang lan can/hang rao; diem chi la mot duong thang hang rao; cam09 khong co xe
+lo6,s04f47,p19,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E6,nang,Box dinh vao mat tuong; day box +0.36m lo lung; cam05/cam06 chi thay tuong va lan can
+lo6,s05f41,p14,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,P2,E2,chinh,Xe that bi xe SUV den che phan lon (cam01); box nang len ~0.6m: day -1.71 trong khi dat ~-2.1; noc diem -0.77 con box -0.14

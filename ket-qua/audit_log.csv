@@ -1,0 +1,11 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p12,Cyclist,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #40, xác nhận pp_id=326; đối chiếu LiDAR top/side + camera project: cam06: cay/coc chong, khong Cyclist. Ảnh local: evidence_lo1_s01f29_p12.png; chưa sửa."
+lo1,s03f49,p31,Car,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #40, xác nhận pp_id=345; đối chiếu LiDAR top/side + camera project: cam05/cam09: bon cay, khong Car. Ảnh local: evidence_lo1_s03f49_p31.png; chưa sửa."
+lo4,s03f52,p22,Car,2,Codex,Y,E3,chinh,box,N,"Mở CVAT job #39, xác nhận pp_id=899; đối chiếu LiDAR top/side + camera project: Car bi che; chua xac nhan kich thuoc moi. Ảnh local: evidence_lo4_s03f52_p22.png; chưa sửa."
+lo4,s04f07,p20,Car,2,Codex,Y,E3,chinh,box,N,"Mở CVAT job #39, xác nhận pp_id=238; đối chiếu LiDAR top/side + camera project: cam01/cam03: box scale phu rong hon SUV. Ảnh local: evidence_lo4_s04f07_p20.png; chưa sửa."
+lo5,s01f18,p7,Cyclist,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #43, xác nhận pp_id=815; đối chiếu LiDAR top/side + camera project: cam01/cam03: than cay/coc chong, khong Cyclist. Ảnh local: evidence_lo5_s01f18_p7.png; chưa sửa."
+lo5,s02f33,p1,Car,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #43, xác nhận pp_id=368; đối chiếu LiDAR top/side + camera project: cam06: hang cay, xe that nam ngoai box. Ảnh local: evidence_lo5_s02f33_p1.png; chưa sửa."
+lo6,s01f56,p28,Car,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #44, xác nhận pp_id=712; đối chiếu LiDAR top/side + camera project: tam LiDAR xe ego, khong co camera doi chieu truc tiep. Ảnh local: evidence_lo6_s01f56_p28.png; chưa sửa."
+lo6,s01f56,p40,Car,2,Codex,Y,E2,chinh,box,N,"Mở CVAT job #44, xác nhận pp_id=987; đối chiếu LiDAR top/side + camera project: day thap hon nhung van lech XY. Ảnh local: evidence_lo6_s01f56_p40.png; chưa sửa."
+lo6,s04f47,p12,Car,2,Codex,Y,E6,nang,box,N,"Mở CVAT job #44, xác nhận pp_id=3; đối chiếu LiDAR top/side + camera project: cam09: lan can, khong Car. Ảnh local: evidence_lo6_s04f47_p12.png; chưa sửa."
+lo6,s05f41,p14,Car,2,Codex,Y,E2,chinh,box,N,"Mở CVAT job #44, xác nhận pp_id=186; đối chiếu LiDAR top/side + camera project: day thap hon nhung van lech XY va bi che. Ảnh local: evidence_lo6_s05f41_p14.png; chưa sửa."

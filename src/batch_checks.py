@@ -109,22 +109,54 @@ def rule_points(box, ctx):
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """Flag a repeated vertical offset against local ground, not VF's global height."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
+        group = [b for b in lot if b["label"] == cls]
+        values = [base(b) for b in group]
         if len(values) < 5:
             continue
         median = round(statistics.median(values), 3)
         evidence[f"median_base_{cls.lower()}"] = median
         evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        evidence[f"ref_{cls.lower()}"] = ref
+        offsets = []
+        for box in group:
+            ground = ctx.ground_z(box)
+            if ground is not None:
+                offsets.append(base(box) - ground)
+        if offsets:
+            evidence[f"median_ground_delta_{cls.lower()}"] = round(statistics.median(offsets), 3)
+            evidence[f"n_ground_{cls.lower()}"] = len(offsets)
+        # A small class on uneven terrain is too weak to trigger a lot-wide fix.
+        if len(offsets) >= 12 and abs(statistics.median(offsets)) > 0.35:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """Flag a class when almost every box falls outside the unexpanded size table."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 20:
+            continue
+        inside = sum(all(low <= b[k] <= high for k, (low, high) in zip("lwh", bounds)) for b in group)
+        medians = {k: statistics.median(b[k] for b in group) for k in "lwh"}
+        ratio = inside / len(group)
+        key = cls.lower()
+        evidence[f"n_{key}"] = len(group)
+        evidence[f"inside_size_{key}"] = inside
+        evidence[f"inside_ratio_{key}"] = round(ratio, 3)
+        evidence[f"median_size_{key}"] = {k: round(value, 3) for k, value in medians.items()}
+        median_outside = any(value < low * 0.95 or value > high * 1.05
+                             for value, (low, high) in zip(medians.values(), bounds))
+        if ratio < 0.20 and median_outside:
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+# Box-ma, L-XY and L-YAW remain review signals until camera/side-view evidence is available.
 
 
 def read_lot(path):
@@ -173,6 +205,53 @@ def class_table(name, boxes):
     return rows
 
 
+def lot_metrics(boxes, ctx, flags):
+    """Keep review signals in the JSON without treating them as confirmed defects."""
+    by_class = {}
+    for cls, bounds in SIZES.items():
+        group = [box for box in boxes if box["label"] == cls]
+        if not group:
+            continue
+        inside = sum(all(low <= box[key] <= high
+                         for key, (low, high) in zip("lwh", bounds)) for box in group)
+        ground_delta, center_dx, center_dy, reversed_yaw = [], [], [], []
+        for box in group:
+            ground = ctx.ground_z(box)
+            if ground is not None:
+                ground_delta.append(base(box) - ground)
+            points = ctx.points_in(box)
+            if len(points) >= 10:
+                center_dx.append(float(np.median(points[:, 0])) - box["x"])
+                center_dy.append(float(np.median(points[:, 1])) - box["y"])
+            if cls == "Cyclist":
+                cars = [other for other in ctx.neighbors(box, 8)
+                        if other["label"] == "Car"]
+                if cars:
+                    near = min(cars, key=lambda other: math.hypot(other["x"] - box["x"],
+                                                                  other["y"] - box["y"]))
+                    delta = abs((box["yaw"] - near["yaw"] + math.pi) % math.tau - math.pi)
+                    reversed_yaw.append(delta > math.radians(135))
+        codes = {code: sum(flag[3] == cls and flag[4] == code for flag in flags)
+                 for code in ("E2", "E3", "E6")}
+        row = {
+            "n": len(group),
+            "median_lwh": {key: round(statistics.median(box[key] for box in group), 3)
+                           for key in "lwh"},
+            "inside_size_ratio": round(inside / len(group), 3),
+            "n_ground": len(ground_delta),
+            "median_ground_delta": round(statistics.median(ground_delta), 3) if ground_delta else None,
+            "n_center": len(center_dx),
+            "median_center_dx": round(statistics.median(center_dx), 3) if center_dx else None,
+            "median_center_dy": round(statistics.median(center_dy), 3) if center_dy else None,
+            "n_yaw_pairs": len(reversed_yaw),
+            "reverse_yaw_ratio": round(sum(reversed_yaw) / len(reversed_yaw), 3) if reversed_yaw else None,
+            "flag_count": codes,
+            "flag_ratio": {code: round(count / len(group), 3) for code, count in codes.items()},
+        }
+        by_class[cls] = row
+    return by_class
+
+
 def run(lots):
     box_rules = [(n, f) for n, f in globals().items() if n.startswith("rule_") and callable(f)]
     lot_rules = [(n, f) for n, f in globals().items() if n.startswith("batch_rule_") and callable(f)]
@@ -180,10 +259,13 @@ def run(lots):
     for name, (lot_dir, path) in lots.items():
         boxes = read_lot(path)
         ctx = LotContext(lot_dir, boxes)
+        lot_flags = []
         for box in boxes:
             for rule_name, rule in box_rules:
-                flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
-                             for code in rule(box, ctx))
+                lot_flags.extend((name, box["frame"], box["box_id"], box["label"], code, rule_name)
+                                 for code in rule(box, ctx))
+        flags.extend(lot_flags)
+        metrics = lot_metrics(boxes, ctx, lot_flags)
         entries = []
         for rule_name, rule in lot_rules:
             result = rule(boxes, ctx)
@@ -191,8 +273,10 @@ def run(lots):
                 raise ValueError(f"{rule_name} trả type ngoài {LOT_TYPES} hoặc evidence không phải dict")
             if result.get("flag"):
                 entries.append({"lot": name, "flag": True, "type": result["type"],
-                                "evidence": result.get("evidence", {}), "rule": rule_name})
-        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE", "evidence": {}}])
+                                "evidence": dict(result.get("evidence", {}), class_metrics=metrics),
+                                "rule": rule_name})
+        report.extend(entries or [{"lot": name, "flag": False, "type": "L-NONE",
+                                   "evidence": {"class_metrics": metrics}}])
         table.extend(class_table(name, boxes))
     return report, flags, table
 

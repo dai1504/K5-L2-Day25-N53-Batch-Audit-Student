@@ -1,0 +1,63 @@
+{
+  "group": "N53",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "Car, Cyclist",
+      "fix": {},
+      "evidence": "QC E6 nang 8/10 tren 4 frame; vi du s01f29/p12, s05f39/p23. Nhieu box trung cay/bui, can loai bo va kiem lai.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC 10 box: 6 OK, 2 E6 nang rieng le, 2 E3 nhe; khong co mot ma loi chinh/nang lap qua 30%.",
+      "verdict": "Release",
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "QC 11 box: E6 nang 3/11, E2 chinh 1/11, E3 chinh 1/11. Canh bao L-Z Pedestrian tu moc VF khong duoc mat dat cuc bo ung ho (lech trung vi +0.005 m, n=7).",
+      "verdict": "Release",
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {},
+      "evidence": "QC E3 chinh/nang 6/10; thong ke toan lo 0/135 Car trong Bang 4.3, trung vi dai/rong/cao 3.540/1.486/1.274 m.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": ""
+    },
+    "lo5": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {},
+      "evidence": "QC E6 nang 5/8; s01f18/p7, s01f40/p29, s02f33/p1, s05f19/p10 duoc ghi nhan trung cay/bui/coc.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-OTHER",
+      "scope": "Car, Cyclist",
+      "fix": {},
+      "evidence": "QC E6 nang 9/11 tren nhieu frame, E2 chinh 2/11; vi du s01f56/p28, s03f57/p15. Box ma lap tai hang rao/bui.",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": ""
+    }
+  }
+}
